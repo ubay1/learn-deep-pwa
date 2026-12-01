@@ -115,6 +115,110 @@ function CmsPage({ onBack }) {
   );
 }
 
+function SettingsPage({ onBack }) {
+  const [enabled, setEnabled] = useState(false);
+  const [tags, setTags] = useState([]);
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    let ignore = false;
+    navigator.serviceWorker?.ready
+      .then(async (reg) => {
+        if (!("periodicSync" in reg)) {
+          if (!ignore) setStatus("Browser tidak mendukung Periodic Sync.");
+          return;
+        }
+        const currentTags = await reg.periodicSync.getTags();
+        if (!ignore) {
+          setTags(currentTags);
+          setEnabled(currentTags.includes("update-users"));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  async function handleToggle() {
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if (!("periodicSync" in reg)) {
+        setStatus("Browser tidak mendukung Periodic Sync.");
+        return;
+      }
+
+      if (enabled) {
+        await reg.periodicSync.unregister("update-users");
+        setStatus(
+          "OFF: Jadwal 'update-users' dihapus (tidak memicu event di sw.js).",
+        );
+      } else {
+        await reg.periodicSync.register("update-users", {
+          minInterval: 12 * 60 * 60 * 1000,
+        });
+        setStatus("ON: Jadwal 'update-users' didaftarkan ke browser.");
+      }
+
+      const updatedTags = await reg.periodicSync.getTags();
+      setTags(updatedTags);
+      setEnabled(updatedTags.includes("update-users"));
+    } catch (err) {
+      setStatus(`Gagal mengubah Periodic Sync: ${err.message}`);
+    }
+  }
+
+  return (
+    <div style={{ maxWidth: "420px", margin: "1rem auto", textAlign: "left" }}>
+      <h2>Pengaturan PWA (/settings)</h2>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0.75rem 1rem",
+          borderRadius: "0.75rem",
+          border: "1px solid #374151",
+          marginTop: "0.75rem",
+        }}
+      >
+        <div>
+          <strong>Auto-update konten berkala</strong>
+          <div style={{ fontSize: "0.8rem", opacity: 0.75 }}>
+            Tag: <code>update-users</code> (min. 12 jam)
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleToggle}
+          style={{
+            padding: "0.45rem 0.9rem",
+            borderRadius: "9999px",
+            border: "none",
+            fontWeight: 700,
+            cursor: "pointer",
+            background: enabled ? "#16a34a" : "#6b7280",
+            color: "#ffffff",
+          }}
+        >
+          {enabled ? "ON" : "OFF"}
+        </button>
+      </div>
+      <p style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
+        Tag aktif di browser: <code>{JSON.stringify(tags)}</code>
+      </p>
+      {status && <p style={{ fontSize: "0.85rem" }}>{status}</p>}
+      <button
+        type="button"
+        onClick={onBack}
+        style={{ marginTop: "1rem", padding: "0.4rem 0.8rem" }}
+      >
+        ← Kembali ke Home
+      </button>
+    </div>
+  );
+}
+
 function SyncNotesSection() {
   const [noteText, setNoteText] = useState("");
   const [notes, setNotes] = useState([]);
@@ -463,12 +567,17 @@ function App() {
         <button type="button" onClick={() => navigate("/fitur-baru")}>
           /fitur-baru
         </button>
+        <button type="button" onClick={() => navigate("/settings")}>
+          /settings
+        </button>
       </div>
       {pushStatus && (
         <p style={{ fontSize: "0.85rem", margin: "0.25rem 0" }}>{pushStatus}</p>
       )}
       {pathname === "/cms" ? (
         <CmsPage onBack={() => navigate("/")} />
+      ) : pathname === "/settings" ? (
+        <SettingsPage onBack={() => navigate("/")} />
       ) : pathname === "/fitur-baru" ? (
         <div style={{ margin: "2rem auto" }}>
           <h2>Halaman Fitur Baru 🎉</h2>
