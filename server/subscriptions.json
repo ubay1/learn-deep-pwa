@@ -1,0 +1,49 @@
+[
+  {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/eAhl7tibWO8:APA91bGWJVkqq0HfqAa4TL13nyuEjVaX1ezyriQKYSVZC8LOwQLvN-MPM4SAH5wMfp5gugIoeFtXAIbaBBfJNguWZsmylu6WpwjDm1YBt7mME2v2MUDTvriVDh5B2chsUsVDHbSbPREX",
+    "expirationTime": null,
+    "keys": {
+      "p256dh": "BEfu8fxYQ0R2FoeDTyFHqT2gI9WMqKZrYT6OV6Y4MtTbvDZ4rh4tP9SDdJegrC3nOmrP9zo_4l-zPTZvFVj6rXA",
+      "auth": "8QKRx_BwfbW2WkiQZrvVFQ"
+    }
+  },
+  {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/c89_Hm4Tz5Y:APA91bF6DOVUjWIwf7tseiKz7Gd-VoVYpe3EOy5_hw2I-4hdV2VSTSatpjlfIKJn5UqUhP-wuwJkI4VGMZxmmaH6Z0vyJ5NRyGoqp7SIgOUYs5314tb4u1bVJ4EKKl4YrwDVNFTnT39x",
+    "expirationTime": null,
+    "keys": {
+      "p256dh": "BKzte3EzplqMXttPCtE1JRpdXyv6FQAllfjFy_nDqFQYgVAUR1SOkP5g8idg4f02Tiud1ki5T1vFoJLYwr-Gfv0",
+      "auth": "ir0rx1GwIQ66wfGRd01lDw"
+    }
+  },
+  {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/cAjT3ifqZXc:APA91bGNsaFWQ2fsiTKjTJgnSR24kjsrI2JIKXXQEXvCUl_Qkt89pOl1_U_glHIl1b4Tv-Q9L8QOKmDj5xoQNx0_xCCQcyeRTmnNxuanWLn4_o1LHptHNLUnUGh4S3FcjTG4M-xwXP_W",
+    "expirationTime": null,
+    "keys": {
+      "p256dh": "BA_OTawBz9hFyVfx9XJoVuTiuZMSgo7Wfoocb3bz1G_vGVmyA0tglzOpF-DdGv63jxA2KnTsO6DLqYkcV_c3Z2o",
+      "auth": "8WhvZWt9LHwrBxMWiCWIfA"
+    }
+  },
+  {
+    "endpoint": "https://wns2-sg2p.notify.windows.com/w/?token=BQYAAACxhGB%2bOGVDteqxajM%2b1IXOWD1MsP4HBCCNtf8Cww2ahV6NeSCsoWTKC%2foQxxZ1VMqxIUJjvllVux5ehtUZmEumn4VBxpNbNXqw3CWY5%2fAEpZJJ5cWS8V02UQz3SCFxf1iEg05r2RHwYtMXxLJiey9cEioD%2bARtQ%2f5JS%2fcxg6F0YCePtPlkF0AaIwaah1I0HgK95mRd7XzGzjuuba%2fvlofGYJMl3jNt7Hj3DQ3vtXHwRiY1%2f5NjMtr5OdG%2fkxnaXhiyGtWs5W47G8e1wrylNLVfQTJ9RHEE9O1wocNGg%2fAC4QcQw21YvnTNgrNj0u%2b5788%3d",
+    "expirationTime": null,
+    "keys": {
+      "p256dh": "BE66YFso5_dX5LeQwkVZzreL7ahmB13hIR4-tAfppLp1kl-7VL-42BBKSQIezT-8Aojr38aOO2rb-0eDRm62TwU",
+      "auth": "FoKsx4td4YOvUAg8a62oAQ"
+    }
+  },
+  {
+    "endpoint": "https://web.push.apple.com/QEyIYa73sbKbtAots3rbl4hjp3ReDknuXBurVAdzy0UjNCjg7mHrR1AFF1tKmpiYyCbL2-IcqNUQd7KM1q03Z7hFlsiFsgUHW-D-dnQm4mfCT5SMzNISAedZQCZitGMKuhw8VcfkX4KItFbcIUHYROTPMpmZ7fIbIFCC7-R6KW4",
+    "keys": {
+      "p256dh": "BPmDefFG23y7MoeNTkl1S-20SOiRpqfak9kfXJqKV4_pq8E_RTjmRv5XgzrynJuf5Z-GgiZoda3-EG5G0awJ-4M",
+      "auth": "p_WsB_LGcFxxsNfY_n-L3A"
+    }
+  },
+  {
+    "endpoint": "https://updates.push.services.mozilla.com/wpush/v2/gAAAAABrDBzMMMJhmMiYxa-299vzxQfdFqXCJHVLtm2WMvksACZpboQNXDSYjS4T_k8utnEL9q9ZTAolDHNZoRD7DUl4hk_sej5TVqdfU8LrCR7qHxWK7_Tid2CF70Lna6YBM1b6CKJUPIeKcR_k43tgpwvOZciYSrZrYic_Aud-hromkwVpnGQ",
+    "expirationTime": null,
+    "keys": {
+      "auth": "OJUYPbgP619KOUqUxzG60w",
+      "p256dh": "BE2AOT56WMAbGOT4qNlDSkutupq37bOdnRRc8kyWf0m_zArMg6wmFJeg2aJGUqyxEMZbClc-XpUVsIAYptqnH-o"
+    }
+  }
+]
