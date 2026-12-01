@@ -338,7 +338,35 @@ function App() {
     "Notification" in window ? Notification.permission : "unsupported",
   );
   const [pushStatus, setPushStatus] = useState("");
+  const [installPrompt, setInstallPrompt] = useState(null);
   const [data, setData] = useState([]);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt,
+      );
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  async function handleInstallApp() {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  }
 
   function navigate(path) {
     window.history.pushState({}, "", path);
@@ -557,6 +585,25 @@ function App() {
       >
         Subscribe Push
       </button>
+      {installPrompt && (
+        <button
+          type="button"
+          onClick={handleInstallApp}
+          style={{
+            marginLeft: "0.5rem",
+            padding: "0.25rem 0.65rem",
+            borderRadius: "9999px",
+            border: "none",
+            fontSize: "0.85rem",
+            fontWeight: 600,
+            cursor: "pointer",
+            background: "#0ea5e9",
+            color: "#ffffff",
+          }}
+        >
+          ⬇ Install Aplikasi
+        </button>
+      )}
       <div style={{ margin: "0.5rem 0", display: "flex", gap: "0.5rem", justifyContent: "center" }}>
         <button type="button" onClick={() => navigate("/")}>
           Home
