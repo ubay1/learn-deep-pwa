@@ -165,7 +165,7 @@ async function trimCache(cacheName, maxEntries) {
  * 1. Kunjungan Pertama Kali
  *    - Browser membaca konfigurasi awal (nama cache & daftar PRECACHE_ASSETS).
  *    - Event `install` jalan: file inti diunduh ke cache, lalu `skipWaiting()` dipanggil.
- *    - Event `activate` jalan: `clients.claim()` membuat SW langsung mengontrol halaman.
+ *    - Event `activate` jalan: `clients.claim()` membuat SW langsung mengontrol halaman di kunjungan pertama, tanpa ini semua assets masih lewat networkFirst lalu dikunjungan berikutnya baru cacheFirst.
  *    - Event `fetch` jalan: setiap request mulai dicegat oleh Service Worker.
  *
  * 2. Kunjungan Berikutnya (`sw.js` TIDAK Berubah)

@@ -1,6 +1,6 @@
 import { BackgroundSyncPlugin } from "workbox-background-sync";
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
-import { setCacheNameDetails } from "workbox-core";
+import { clientsClaim, setCacheNameDetails } from "workbox-core";
 import { ExpirationPlugin } from "workbox-expiration";
 import {
   cleanupOutdatedCaches,
@@ -15,6 +15,7 @@ import {
   StaleWhileRevalidate,
 } from "workbox-strategies";
 
+clientsClaim();
 setCacheNameDetails({ prefix: "shell" });
 
 // Agar tombol "Update Sekarang" (registerType: "prompt") tetap bekerja
@@ -99,7 +100,8 @@ const notesBgSync = new BackgroundSyncPlugin("notes-queue", {
 });
 
 registerRoute(
-  ({ url }) => url.origin === "http://localhost:3001" && url.pathname === "/notes",
+  ({ url }) =>
+    url.origin === "http://localhost:3001" && url.pathname === "/notes",
   new NetworkOnly({
     plugins: [notesBgSync],
   }),
